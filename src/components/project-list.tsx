@@ -43,6 +43,9 @@ export default function ProjectList({ items, systems, labels }: { items: Item[];
   const [open, setOpen] = useState<System | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState<number | null>(null);
+  const viewer = useRef<HTMLDialogElement>(null);
+  const total = open?.images?.length ?? 0;
 
   const visible = items.filter((p) => filter === 'all' || p.categories.includes(filter));
 
@@ -52,6 +55,13 @@ export default function ProjectList({ items, systems, labels }: { items: Item[];
     dialog.current.scrollTop = 0;
     track.current?.scrollTo({ left: 0 });
   }, [open]);
+
+  // A tela ampliada é um segundo <dialog> por cima da ficha: o Esc fecha só ela.
+  useEffect(() => {
+    if (zoom !== null && !viewer.current?.open) viewer.current?.showModal();
+  }, [zoom]);
+
+  const step = (dir: 1 | -1) => setZoom((i) => (i === null ? i : (i + dir + total) % total));
 
   const slide = (dir: 1 | -1) =>
     track.current?.scrollBy({ left: dir * track.current.clientWidth, behavior: 'smooth' });
@@ -147,9 +157,13 @@ export default function ProjectList({ items, systems, labels }: { items: Item[];
                 <h4 className="font-semibold">{labels.screens}</h4>
                 <div ref={track} className="mt-2 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3" tabIndex={0}>
                   {open.images.map((src, i) => (
-                    <a key={src} href={src} {...external} className="relative aspect-video w-full shrink-0 snap-center bg-background">
+                    <button
+                      key={src}
+                      type="button"
+                      onClick={() => setZoom(i)}
+                      className="relative aspect-video w-full shrink-0 cursor-zoom-in snap-center bg-background">
                       <Image src={src} alt={`${open.title} ${i + 1}`} fill sizes="(min-width: 832px) 768px, 90vw" className="object-contain" />
-                    </a>
+                    </button>
                   ))}
                 </div>
                 <div className="mt-2 flex justify-center gap-4">
@@ -180,6 +194,43 @@ export default function ProjectList({ items, systems, labels }: { items: Item[];
                 <span className="text-sm text-muted">{labels.private}</span>
               )}
             </div>
+          </div>
+        )}
+      </dialog>
+
+      <dialog
+        ref={viewer}
+        onClose={() => setZoom(null)}
+        onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowLeft') step(-1);
+          if (e.key === 'ArrowRight') step(1);
+        }}
+        aria-label={labels.screens}
+        className="m-auto h-[94vh] max-h-none w-[96vw] max-w-none rounded border-2 border-gold bg-surface p-0 text-foreground backdrop:bg-black/85">
+        {zoom !== null && open?.images && (
+          <div className="flex h-full flex-col gap-3 p-3">
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-sm text-muted">
+                {zoom + 1} / {total}
+              </p>
+              <button type="button" className="icon-button" aria-label={labels.close} onClick={() => viewer.current?.close()}>
+                <X className="size-5" />
+              </button>
+            </div>
+            <div className="relative min-h-0 flex-1">
+              <Image src={open.images[zoom]} alt={`${open.title} ${zoom + 1}`} fill sizes="96vw" className="object-contain" />
+            </div>
+            {total > 1 && (
+              <div className="flex justify-center gap-4">
+                <button type="button" className="icon-button" aria-label={labels.prev} onClick={() => step(-1)}>
+                  <ChevronLeft className="size-5" />
+                </button>
+                <button type="button" className="icon-button" aria-label={labels.next} onClick={() => step(1)}>
+                  <ChevronRight className="size-5" />
+                </button>
+              </div>
+            )}
           </div>
         )}
       </dialog>
