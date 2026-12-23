@@ -1,181 +1,285 @@
 {
-  "home": {
-    "role": "Full-Stack Developer",
-    "name": "Pedro Gabriel",
-    "about": "About",
-    "experience": "Experience",
-    "academic": "Education",
+  "meta": {
+    "title": "Pedro Gabriel | Full-Stack Developer",
+    "description": "Pedro Gabriel's portfolio: web, mobile, data and AI projects."
+  },
+  "common": {
+    "skip": "Skip to projects",
+    "language": "Language",
+    "theme": "Switch theme"
+  },
+  "nav": {
     "projects": "Projects",
-    "abilities": "Skills",
-    "contact": "Contact",
-    "resume": "Resume"
+    "experience": "Background",
+    "skills": "Skills",
+    "contact": "Contact"
   },
-  "theme": {
-    "light": "Light",
-    "dark": "Dark",
-    "system": "System"
+  "hero": {
+    "scroll": "Scroll to explore",
+    "role": "Full-Stack Developer",
+    "intro": "I build web systems, APIs and automations, focused on the back end. I study Artificial Intelligence at PIT and work at DPL Construções.",
+    "goal": "I'm looking for opportunities to apply my skills to challenging projects and keep growing.",
+    "resume": "View resume",
+    "contact": "Get in touch",
+    "photo": "Photo of Pedro Gabriel",
+    "level": "Lv. {age}",
+    "menu": "Main menu"
   },
-  "about": {
-    "greeting": "Hello! I'm Pedro Gabriel and I'm {age} years old, I'm a Full-Stack developer focused on Back-end, almost graduated in Internet Systems and an Electronics Technician from IFMA Timon Campus.",
-    "journey": "My programming foundation started with Python, where I developed solid logic that I now apply in the Node.js ecosystem. I specialize in building scalable APIs and systems using TypeScript, NestJS, AdonisJS, and PostgreSQL, always focusing on best practices and organization through Docker. Professionally, I stood out at Developer Community, where I worked on pilot project development and management assistance, and at ATI Timon, where I delivered the SEI system information portal.",
-    "objective": "I'm looking for opportunities that allow me to apply my technical skills and grow professionally, contributing to challenging projects. My goal is to continue evolving in the development of complex solutions, always focused on performance, transparency, and innovation."
+  "projects": {
+    "title": "Projects",
+    "filter": "Filter projects",
+    "all": "All",
+    "web": "Web",
+    "ai": "AI and data",
+    "mobile": "Mobile",
+    "code": "View code",
+    "live": "Open the site",
+    "private": "Private code",
+    "screens": "Screens",
+    "close": "Close",
+    "items": {
+      "imperium": {
+        "title": "Imperium Financeiro",
+        "summary": "Personal finance tracker with a website and a Telegram bot that understands expenses written in plain text.",
+        "features": [
+          "Accounts, savings jars, income, expenses and transfers",
+          "CSV statement import with line by line review",
+          "Monthly dashboard, category limits, goals, investments and simulator",
+          "Telegram bot that understands sentences such as \"I spent 25 on lunch\"",
+          "Two-factor login and data backup"
+        ]
+      },
+      "ifreserve": {
+        "title": "IFReserve",
+        "summary": "Booking system for the sports court at IFMA Timon. It was my final degree project, graded 8.8 out of 10.",
+        "features": [
+          "Sign up for students, staff and external users, with e-mail code",
+          "Password or Google login, plus account recovery",
+          "Bookings for sports, classrooms and events, with calendar",
+          "Admins confirm, refuse or cancel requests",
+          "Usage reports and notifications"
+        ]
+      },
+      "contai": {
+        "title": "Contaí",
+        "summary": "WhatsApp financial assistant for freelancers and small business owners, with the virtual agent Taí. Built by a team of three at PIT.",
+        "features": [
+          "Landing page with plans and a beta waiting list",
+          "Taí, an AI virtual agent that answers questions",
+          "The product concept separates business money from personal money"
+        ]
+      },
+      "animanga": {
+        "title": "Além do Desenho",
+        "summary": "Dashboard using AniList data to show the social themes in anime and manga.",
+        "features": [
+          "Maps 8 social issues found in anime and manga",
+          "Dashboard filtered by type, theme and score",
+          "Charts and a title list with live AniList data"
+        ]
+      },
+      "anyrecipe": {
+        "title": "Any Recipe",
+        "summary": "Web app to publish and browse recipes. I worked mainly on the back end.",
+        "features": [
+          "User sign up and login",
+          "Creating and editing recipes with ingredients and instructions",
+          "Recipe list and detail pages"
+        ]
+      },
+      "recipemobile": {
+        "title": "Recipe List",
+        "summary": "Mobile app to browse categories, read instructions and save favorite recipes.",
+        "features": [
+          "Recipe search and pagination",
+          "Cards with photo, preparation time and difficulty",
+          "Details with ingredients and step by step"
+        ]
+      },
+      "workout": {
+        "title": "Workout Diary",
+        "summary": "Mobile app to log workouts and follow your exercise history.",
+        "features": [
+          "Workouts with exercises, sets, reps and load",
+          "History per exercise and favorites",
+          "Daily reminder on the phone",
+          "Profile with photo and admin panel"
+        ]
+      },
+      "courts": {
+        "title": "Court Booking API",
+        "summary": "API for booking volleyball courts.",
+        "features": [
+          "Court registration and listing",
+          "Creating, reading and cancelling bookings",
+          "Blocks two bookings of the same court at the same time",
+          "Interactive documentation generated by FastAPI"
+        ]
+      },
+      "ecommerce": {
+        "title": "Electronics E-commerce",
+        "summary": "Online store with cart and admin area, built with the Developer Community team. I owned the back end.",
+        "features": [
+          "Products with stock control",
+          "Cart with totals and orders with status",
+          "JWT login and admin permissions"
+        ]
+      },
+      "sales": {
+        "title": "Sales Tracker",
+        "summary": "Sales and store credit tracker for small shop owners, replacing the notebook.",
+        "features": [
+          "Customers, products and transactions",
+          "Cash or credit sales, replacing the notebook",
+          "User accounts, locked after failed login attempts"
+        ]
+      },
+      "assignments": {
+        "title": "Assignment Delivery API",
+        "summary": "API for teachers to follow submissions and record grades.",
+        "features": [
+          "Classes, students, teachers and lessons",
+          "Submission tracking and grading"
+        ]
+      },
+      "animerank": {
+        "title": "AniRank",
+        "summary": "Anime rankings and statistics. My first contact with Streamlit.",
+        "features": [
+          "Top anime as cards, table and name search",
+          "Dashboard with charts on scores, members and seasons"
+        ]
+      }
+    },
+    "prev": "Previous screen",
+    "next": "Next screen",
+    "details": "View details",
+    "features": "What it does",
+    "tech": "Technologies"
+  },
+  "custom": {
+    "title": "Custom systems",
+    "note": "Systems built for real work routines. They are private, so there are no links. Screenshots are demos with made-up data.",
+    "items": {
+      "recurrences": {
+        "title": "Recurring issue follow-up",
+        "summary": "Imports spreadsheets, asks the person in charge for an answer on Telegram and feeds dashboards.",
+        "features": [
+          "Imports spreadsheets and finds recurring issues",
+          "Sends Telegram notices at configured times",
+          "Answers take one button; no answer escalates the notice",
+          "Web tracking dashboard and Power BI reports"
+        ]
+      },
+      "audit": {
+        "title": "Work order audit triage",
+        "summary": "Fast in-browser review of work orders, exporting the audit agenda.",
+        "features": [
+          "Loads the period spreadsheet and filters by team",
+          "Marks each item with a click or keyboard shortcut",
+          "Fills the agenda and exports CSV",
+          "Data stays in the browser"
+        ]
+      },
+      "meters": {
+        "title": "Meter registry",
+        "summary": "Meter records and imports that feed BI reports.",
+        "features": [
+          "Records with search, filters and change history",
+          "Import with preview, sending only new or changed rows",
+          "KPI dashboard and a Telegram bot for uploads",
+          "Users approved by an administrator"
+        ]
+      },
+      "motorcycles": {
+        "title": "Motorcycle registry",
+        "summary": "Finds who each motorcycle belongs to by QR code, plate photo or name.",
+        "features": [
+          "Search by QR code, plate photo or name",
+          "QR code label generated on registration",
+          "Admin, gate and read-only roles"
+        ]
+      },
+      "uniforms": {
+        "title": "Uniform sewing tracker",
+        "summary": "Tracks uniform sewing jobs, with status history and payments.",
+        "features": [
+          "Records with automatic status history",
+          "Payment control and totals summary",
+          "Status and period filters, with Excel export"
+        ]
+      },
+      "surgeries": {
+        "title": "Surgery scheduling tracker",
+        "summary": "Organizes scheduled surgeries and their amounts.",
+        "features": [
+          "Records of scheduled surgeries by hospital and doctor",
+          "Tracking of the amounts for each one"
+        ]
+      }
+    }
   },
   "experience": {
-    "cards": [
+    "title": "Background",
+    "work": "Experience",
+    "education": "Education",
+    "jobs": [
       {
-        "title": "Junior Full Stack Developer",
-        "description": "Developer Community",
-        "action": "Jul 2024 - Sep 2025",
-        "content": "Non-profit developer community that carries out the development of real projects with the most modern tools on the market. I contribute to the development of web platforms and RESTful APIs, actively participating in all phases of the software development cycle, from conception to implementation and maintenance.",
-        "footer": "Technologies: React, Node.js, Express, PostgreSQL, Docker, NestJS"
+        "title": "Administrative Assistant III",
+        "place": "DPL Construções",
+        "period": "Apr 2026 to present",
+        "text": "I monitor how field teams use materials, work with spreadsheets and build Power BI dashboards for audits."
       },
       {
         "title": "Junior Web Developer",
-        "description": "Technology, Science and Innovation Agency (ATI)",
-        "action": "Jul 2025 - Aug 2025",
-        "content": "Agency responsible for modernizing public management and driving digital transformation in the municipality, being the developer of the Conecta Timon app, which integrates over 200 municipal services for citizens. I worked on the web development team, contributing to the development of the SEI portal (Electronic Information System) with WordPress and Elementor tools.",
-        "footer": "Technologies: WordPress and Elementor"
+        "place": "ATI Timon",
+        "period": "Jul to Aug 2025",
+        "text": "Helped build the SEI (Electronic Information System) portal with WordPress and Elementor."
       },
       {
-        "title": "Business and Management Event Monitor",
-        "description": "Federal Institute of Maranhão (IFMA) - Timon Campus",
-        "action": "Jun 2023 - Jun 2023",
-        "content": "I worked as a monitor at the 1st Business and Management Colloquium at IFMA, assisting in the organization, coordination and support during activities. My responsibilities included helping with event logistics, ensuring the smooth running of sessions and providing support to participants and speakers.",
-        "footer": "Skills Developed: Event Organization, Communication, Teamwork"
+        "title": "Junior Full-Stack Developer",
+        "place": "Developer Community",
+        "period": "Jul 2024 to Sep 2025",
+        "text": "Web platforms and REST APIs in real projects, from design to maintenance, focused on the back end. Unpaid community."
+      },
+      {
+        "title": "Event Assistant",
+        "place": "IFMA Campus Timon",
+        "period": "Jun 2023",
+        "text": "Helped organize the 1st Management and Business Colloquium."
+      }
+    ],
+    "studies": [
+      {
+        "title": "Technology degree in Artificial Intelligence",
+        "place": "Piauí Instituto de Tecnologia (PIT)",
+        "period": "2026, in progress",
+        "text": "Machine learning and deep learning. Expected to finish in July 2028."
+      },
+      {
+        "title": "Technology degree in Internet Systems",
+        "place": "IFMA Campus Timon",
+        "period": "2023 to 2025",
+        "text": "Web and mobile applications, databases and software architecture."
+      },
+      {
+        "title": "Electrotechnics Technician",
+        "place": "IFMA Campus Timon",
+        "period": "2020 to 2022",
+        "text": "Automation and maintenance, the foundation of my logical thinking."
       }
     ]
   },
-  "academic": {
-    "cards": [
-      {
-        "title": "Electronics Technician",
-        "institution": "Federal Institute of Maranhão (IFMA) - Timon Campus",
-        "period": "2020 - 2022",
-        "description": "Technical course with emphasis on electromechanical and electronic systems, automation and maintenance. This foundation strengthened my logical reasoning and systemic vision, which I now apply directly to software development.",
-        "footer": "Status: Completed"
-      },
-      {
-        "title": "Internet Systems Technologist",
-        "institution": "Federal Institute of Maranhão (IFMA) - Timon Campus",
-        "period": "2023 - 2025",
-        "description": "Undergraduate degree focused on web, mobile and internet services development. Throughout the course, I deepened my knowledge in programming, databases, software architecture and full-stack development.",
-        "footer": "Status: Completed"
-      },
-      {
-        "title": "Artificial Intelligence Technologist",
-        "institution": "Piauí Institute of Technology (PIT)",
-        "period": "2026 - Present",
-        "description": "Undergraduate degree in Artificial Intelligence, focused on developing machine learning and deep learning models. This course allows me to apply my technical skills and grow professionally, contributing to challenging projects.",
-        "footer": "Status: In progress"
-      }
-    ]
-  },
-  "projects": {
-    "viewDetails": "View Details",
-    "aboutProject": "About the Project",
-    "technologies": "Technologies",
-    "technologiesUsed": "Technologies Used",
-    "viewGithub": "View on GitHub",
-    "cards": [
-      {
-        "title": "IFReserve",
-        "description": "Sports Court Reservation System",
-        "content": "Project completed for my thesis with the aim of building a suggestive application for implementing new features in the SUAP system at IFMA Timon Campus. With a grade of 8.8/10, IFReserve is a sports court reservation system that allows users to book time slots for court usage in a practical and efficient way.",
-        "mainImage": "/images/ifreserve/login.png",
-        "imagesDetail": [
-          "/images/ifreserve/login.png",
-          "/images/ifreserve/register_student.png",
-          "/images/ifreserve/page_Initial.png",
-          "/images/ifreserve/page_Initial_Month.png",
-          "/images/ifreserve/page_Request_Reserve.png",
-          "/images/ifreserve/page_reserves.png",
-          "/images/ifreserve/details_Reserve.png"
-        ],
-        "technologies": ["Next.js", "Nest.js", "Google Cloud"],
-        "link": "https://github.com/LPeter-nm/front-end-ifreserve"
-      },
-      {
-        "title": "Recipe List",
-        "description": "Mobile Recipe List Application",
-        "mainImage": "#",
-        "imagesDetail": [],
-        "content": "Mobile application that allows users to browse through different recipe categories, view complete details including ingredients and preparation instructions, and save their favorite recipes for quick access. Project delivered for the Mobile Development course at the Internet Systems program at IFMA Timon Campus.",
-        "technologies": ["React Native", "DummyJSON API", "Expo Router"],
-        "link": "https://github.com/LPeter-nm/recipe_mobile"
-      },
-      {
-        "title": "Any Recipe",
-        "description": "Web Culinary Recipe System",
-        "mainImage": "/images/anyrecipe/home_Recipe.jpeg",
-        "imagesDetail": [
-          "/images/anyrecipe/home_Recipe.jpeg",
-          "/images/anyrecipe/login_Recipe.jpeg",
-          "/images/anyrecipe/create_Recipe.jpeg",
-          "/images/anyrecipe/detail_Recipe.jpeg"
-        ],
-        "content": "System where users can create an account, log in, register new recipes with details such as ingredients and instructions, and view a list of all registered recipes. Project delivered for the Web Development course at the Internet Systems program at IFMA Timon Campus, where I actively participated in the backend and contributed to the frontend.",
-        "technologies": ["Nest.js", "Next.js", "Docker"],
-        "link": "https://github.com/LPeter-nm/recipe-back-end"
-      },
-      {
-        "title": "Product E-commerce",
-        "description": "Electronic Products E-commerce",
-        "mainImage": "#",
-        "imagesDetail": [],
-        "content": "E-commerce platform developed for selling various products. The application allows users to browse through different product categories, view complete details, add items to the shopping cart, and complete purchases securely. The system also includes administrative functionalities to manage the product catalog, orders, and users. Team project at the Developer Community, where I was responsible for backend development using Nest.js and PostgreSQL.",
-        "technologies": ["React", "Axios", "Nest.js", "PostgreSQL", "Cloudinary"],
-        "link": "https://github.com/DeveloperCommunitty/E-commerce-back-end"
-      }
-    ]
-  },
-  "abilities": {
-    "hardSkills": "Hard Skills",
-    "softSkills": "Soft Skills",
-    "frontend": "Frontend",
-    "backend": "Backend",
-    "otherTools": "Other Tools",
-    "hardSkillsFront": [
-      { "name": "HTML", "icon": "/images/icons/html5-original.svg" },
-      { "name": "CSS", "icon": "/images/icons/css3-original.svg" },
-      { "name": "JavaScript", "icon": "/images/icons/javascript-original.svg" },
-      { "name": "Tailwind CSS", "icon": "/images/icons/tailwindcss-original.svg" },
-      { "name": "Next.js", "icon": "/images/icons/nextjs-original.svg" },
-      { "name": "React", "icon": "/images/icons/react-original.svg" },
-      { "name": "React Native", "icon": "/images/icons/react-original.svg" },
-      { "name": "WordPress", "icon": "/images/icons/wordpress-original.svg" }
-    ],
-    "hardSkillsBack": [
-      { "name": "Node.js", "icon": "/images/icons/nodejs-original.svg" },
-      { "name": "TypeScript", "icon": "/images/icons/typescript-original.svg" },
-      { "name": "Express", "icon": "/images/icons/express-original.svg" },
-      { "name": "PostgreSQL", "icon": "/images/icons/postgresql-original.svg" },
-      { "name": "NestJS", "icon": "/images/icons/nestjs-original.svg" },
-      { "name": "AdonisJS", "icon": "/images/icons/adonisjs-original.svg" },
-      { "name": "Swagger", "icon": "/images/icons/swagger-original.svg" },
-      { "name": "Prisma ORM", "icon": "/images/icons/prisma-original.svg" }
-    ],
-    "hardSkillsOthers": [
-      { "name": "Git", "icon": "/images/icons/git-original.svg" },
-      { "name": "Docker", "icon": "/images/icons/docker-original.svg" },
-      { "name": "Figma", "icon": "/images/icons/figma-original.svg" },
-      { "name": "VS Code", "icon": "/images/icons/vscode-original.svg" },
-      { "name": "Trello", "icon": "/images/icons/trello-original.svg" },
-      { "name": "Insomnia", "icon": "/images/icons/insomnia-original.svg" },
-      { "name": "Cloudinary", "icon": "/images/icons/cloudinary-original.svg" },
-      { "name": "Vercel", "icon": "/images/icons/vercel-original.svg" },
-      { "name": "Google Cloud", "icon": "/images/icons/googlecloud-original.svg" },
-      { "name": "PowerBI", "icon": "/images/icons/power-bi-icon.svg" }
-    ],
-    "softSkillsList": [
-      "Teamwork",
-      "Communication",
-      "Problem Solving",
-      "Adaptability",
-      "Critical Thinking",
-      "Time Management"
-    ]
+  "skills": {
+    "title": "Skills",
+    "front": "Front end and mobile",
+    "back": "Back end",
+    "data": "Data",
+    "tools": "Tools",
+    "soft": "In a team I bring communication, problem solving, adaptability, critical thinking and time management."
   },
   "contact": {
-    "intro": "Feel free to contact me through the following options:"
+    "title": "Contact",
+    "intro": "Let's talk. Pick whichever channel you prefer."
   }
 }
