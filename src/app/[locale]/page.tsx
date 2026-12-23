@@ -2,9 +2,12 @@ import { FileText, Github, Instagram, Linkedin, Mail, Phone } from 'lucide-react
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Image from 'next/image';
 import Link from 'next/link';
+import Effects from '@/components/effects';
 import GameMenu from '@/components/game-menu';
 import ProjectList from '@/components/project-list';
+import Scene from '@/components/scene';
 import ThemeToggle from '@/components/theme-toggle';
+import Typewriter from '@/components/typewriter';
 import { customSystems, projects, skills } from '@/data/projects';
 import { routing } from '@/i18n/routing';
 
@@ -34,10 +37,10 @@ function Timeline({ heading, entries }: { heading: string; entries: Entry[] }) {
   return (
     <div>
       <h3 className="mb-6 text-lg font-semibold">{heading}</h3>
-      <ol className="space-y-8 border-l-2 border-line pl-6">
+      <ol className="quest-line space-y-8 pl-6">
         {entries.map((e) => (
-          <li key={e.title + e.period} className="relative">
-            <span aria-hidden className="absolute top-1.5 -left-[31px] size-3 bg-gold" />
+          <li key={e.title + e.period} data-reveal className="panel relative p-4">
+            <span aria-hidden className="node" />
             <p className="text-sm text-muted">{e.period}</p>
             <h4 className="font-semibold">{e.title}</h4>
             <p className="text-sm text-muted">{e.place}</p>
@@ -72,16 +75,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
+      <Scene />
+      <Effects />
       <a href="#projects" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-20 focus:bg-gold focus:p-2 focus:text-on-gold">
         {t('common.skip')}
       </a>
 
-      <header className="sticky top-0 z-10 border-b border-line bg-background/95">
+      <header className="hud fixed inset-x-0 top-0 z-10">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
-          <a href="#top" className="font-pixel text-xs">
+          <a href="#top" className="hud-part font-pixel text-xs">
             LPeter
           </a>
-          <nav className="order-last flex w-full justify-between gap-4 text-sm sm:order-none sm:w-auto sm:justify-start">
+          <nav className="hud-part hud-nav order-last flex w-full justify-between gap-4 text-sm sm:order-none sm:w-auto sm:justify-start">
             {nav.map((id) => (
               <a key={id} href={`#${id}`} className="hover:text-accent">
                 {t(`nav.${id}`)}
@@ -103,21 +108,26 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <ThemeToggle label={t('common.theme')} />
           </div>
         </div>
+        <div aria-hidden className="hud-part xp" />
       </header>
 
       <main id="top" className="wrap">
-        <section className="flex flex-col items-center py-12 text-center md:py-16">
-          <h1 className="font-pixel title-shadow text-2xl leading-relaxed md:text-4xl md:leading-relaxed">Pedro Gabriel</h1>
-          <p className="mt-3 flex flex-wrap items-center justify-center gap-3 text-lg font-medium">
+        <section className="hero">
+          <div aria-hidden className="floor" />
+          <h1 className="font-pixel title-shadow flex min-h-[3.5em] items-center text-lg leading-relaxed sm:text-2xl md:text-4xl md:leading-relaxed">
+            <Typewriter words={['Pedro Gabriel', t('hero.role')]} />
+          </h1>
+          <p className="mt-1 flex flex-wrap items-center justify-center gap-3 font-medium">
             <span className="font-pixel rounded-sm bg-gold px-2 py-1 text-[0.65rem] text-on-gold">
               {t('hero.level', { age: age() })}
             </span>
-            {t('hero.role')}
           </p>
 
           <GameMenu label={t('hero.menu')}>
-            <div className="corners portrait">
-              <Image src="/avatar.jpg" alt={t('hero.photo')} width={288} height={288} priority className="size-52 md:size-64" />
+            <div className="portrait">
+              <div className="corners float p-4">
+                <Image src="/avatar.jpg" alt={t('hero.photo')} width={288} height={288} priority className="size-48 md:size-60" />
+              </div>
             </div>
             {nav.map((id) => (
               <a key={id} href={`#${id}`} className={`option option-${id}`}>
@@ -126,19 +136,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             ))}
           </GameMenu>
 
-          <div className="panel mt-12 w-full max-w-2xl p-6 text-left">
+          <a href="#about" className="scroll-cue">
+            {t('hero.scroll')}
+            <span aria-hidden>▼</span>
+          </a>
+        </section>
+
+        <section id="about" className="pb-8">
+          <div data-reveal className="panel mx-auto max-w-2xl p-6">
             <p className="text-lg">{t('hero.intro')}</p>
             <p className="mt-3 text-muted">{t('hero.goal')}</p>
-            <div className="mt-6 flex flex-wrap gap-4">
-              <a href="/curriculoPedroGabriel.pdf" target="_blank" className="button bg-gold text-on-gold">
-                <FileText className="size-4" />
-                {t('hero.resume')}
-              </a>
-              <a href="#contact" className="button bg-surface">
-                <Mail className="size-4" />
-                {t('hero.contact')}
-              </a>
-            </div>
+            <a href="/curriculoPedroGabriel.pdf" target="_blank" className="button mt-6 bg-gold text-on-gold">
+              <FileText className="size-4" />
+              {t('hero.resume')}
+            </a>
           </div>
         </section>
 
@@ -179,13 +190,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
         <section id="skills" className="section">
           <h2 className="title">{t('skills.title')}</h2>
-          <dl className="space-y-6">
+          <dl className="grid gap-8 sm:grid-cols-2">
             {Object.entries(skills).map(([group, list]) => (
-              <div key={group} className="gap-6 md:grid md:grid-cols-[12rem_1fr]">
-                <dt className="mb-2 font-semibold">{t(`skills.${group}`)}</dt>
+              <div key={group} data-reveal className="panel p-5">
+                <dt className="font-pixel mb-4 text-[0.7rem] leading-relaxed">{t(`skills.${group}`)}</dt>
                 <dd className="flex flex-wrap gap-2">
-                  {list.map((s) => (
-                    <span key={s} className="tag">
+                  {list.map((s, i) => (
+                    <span key={s} className="tag slot" style={{ animationDelay: `${i * 70}ms` }}>
                       {s}
                     </span>
                   ))}
@@ -201,8 +212,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <p className="max-w-xl">{t('contact.intro')}</p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {contacts.map(({ icon: Icon, label, href }) => (
-              <li key={href}>
-                <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 break-all hover:text-accent">
+              <li key={href} data-reveal>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="panel tilt flex items-center gap-3 p-4 break-all hover:text-accent">
                   <Icon className="size-5 shrink-0 text-accent" />
                   {label}
                 </a>

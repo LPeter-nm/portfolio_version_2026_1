@@ -15,6 +15,7 @@
     "contact": "Contact"
   },
   "hero": {
+    "scroll": "Scroll to explore",
     "role": "Full-Stack Developer",
     "intro": "I build web systems, APIs and automations, focused on the back end. I study Artificial Intelligence at PIT and work at DPL Construções.",
     "goal": "I'm looking for opportunities to apply my skills to challenging projects and keep growing.",

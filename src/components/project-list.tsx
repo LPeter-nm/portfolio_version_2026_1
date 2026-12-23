@@ -38,6 +38,25 @@ function Tags({ list }: { list: string[] }) {
   );
 }
 
+// Capa do "cartucho": a primeira tela do projeto ou, sem tela, as iniciais em pixel.
+function Cover({ title, image, wide }: { title: string; image?: string; wide?: boolean }) {
+  const initials = title
+    .split(' ')
+    .filter((w) => w.length > 2)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('');
+  return (
+    <div className={`cover ${wide ? 'aspect-[21/9]' : 'aspect-video'}`}>
+      {image ? (
+        <Image src={image} alt="" fill sizes={wide ? '(min-width: 1024px) 984px, 100vw' : '(min-width: 768px) 490px, 100vw'} className="object-cover object-top" />
+      ) : (
+        <span aria-hidden className="font-pixel text-3xl text-gold uppercase">{initials}</span>
+      )}
+    </div>
+  );
+}
+
 export default function ProjectList({ items, systems, labels }: { items: Item[]; systems: System[]; labels: Labels }) {
   const [filter, setFilter] = useState<Category | 'all'>('all');
   const [open, setOpen] = useState<System | null>(null);
@@ -81,45 +100,48 @@ export default function ProjectList({ items, systems, labels }: { items: Item[];
         ))}
       </div>
 
-      <ul className="space-y-6">
-        {visible.map((p) => (
-          <li key={p.id} className="panel quest relative flex flex-col gap-5 p-5 sm:flex-row sm:items-start sm:justify-between">
-            <div className="max-w-xl">
-              <h3 className="text-xl font-semibold">
-                <CardButton onClick={() => setOpen(p)}>{p.title}</CardButton>
-              </h3>
-              <p className="mt-2 text-muted">{p.summary}</p>
-              <Tags list={p.tech} />
-              <p className="link mt-4 text-sm font-medium" aria-hidden>
-                {labels.details}
-              </p>
-            </div>
-
-            {p.images && (
-              <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded border border-line bg-background sm:w-64">
-                <Image src={p.images[0]} alt="" fill sizes="(min-width: 640px) 256px, 100vw" className="object-contain" />
-                <span className="absolute right-2 bottom-2 rounded bg-background/90 px-2 py-1 text-xs">
-                  {labels.screens}: {p.images.length}
-                </span>
+      <ul key={filter} className="grid gap-7 md:grid-cols-2">
+        {visible.map((p, i) => (
+          <li key={p.id} data-reveal className={filter === 'all' && i === 0 ? 'md:col-span-2' : undefined}>
+            <div className="panel quest tilt relative flex h-full flex-col">
+              <Cover title={p.title} image={p.images?.[0]} wide={filter === 'all' && i === 0} />
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="text-xl font-semibold">
+                  <CardButton onClick={() => setOpen(p)}>{p.title}</CardButton>
+                </h3>
+                <p className="mt-2 text-muted">{p.summary}</p>
+                <div className="mt-auto">
+                  <Tags list={p.tech} />
+                  <p className="mt-4 flex justify-between text-sm font-medium" aria-hidden>
+                    <span className="link">{labels.details}</span>
+                    {p.images && (
+                      <span className="text-muted">
+                        {labels.screens}: {p.images.length}
+                      </span>
+                    )}
+                  </p>
+                </div>
               </div>
-            )}
+            </div>
           </li>
         ))}
       </ul>
 
-      <h3 className="mt-16 text-xl font-semibold">{labels.customTitle}</h3>
-      <p className="mt-2 max-w-2xl text-muted">{labels.customNote}</p>
-      <ul className="mt-8 grid gap-6 md:grid-cols-2">
+      <h3 data-reveal className="font-pixel mt-20 text-sm leading-relaxed">{labels.customTitle}</h3>
+      <p className="mt-3 max-w-2xl text-muted">{labels.customNote}</p>
+      <ul className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
         {systems.map((s) => (
-          <li key={s.id} className="panel quest relative p-5">
-            <h4 className="font-semibold">
-              <CardButton onClick={() => setOpen(s)}>{s.title}</CardButton>
-            </h4>
-            <p className="mt-1 text-muted">{s.summary}</p>
-            <p className="mt-2 text-sm">{s.tech.join(', ')}</p>
-            <p className="link mt-3 text-sm font-medium" aria-hidden>
-              {labels.details}
-            </p>
+          <li key={s.id} data-reveal>
+            <div className="panel quest tilt relative flex h-full flex-col">
+              <Cover title={s.title} image={s.images?.[0]} />
+              <div className="flex flex-1 flex-col p-4">
+                <h4 className="font-semibold">
+                  <CardButton onClick={() => setOpen(s)}>{s.title}</CardButton>
+                </h4>
+                <p className="mt-1 text-sm text-muted">{s.summary}</p>
+                <p className="mt-auto pt-3 text-sm">{s.tech.join(', ')}</p>
+              </div>
+            </div>
           </li>
         ))}
       </ul>

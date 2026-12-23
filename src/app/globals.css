@@ -9,6 +9,7 @@
   --soft: #555c69;
   --edge: #d9dde4;
   --accent-text: #855800;
+  --star: #8a93a6;
 }
 
 .dark {
@@ -18,6 +19,7 @@
   --soft: #a4aab7;
   --edge: #2d313c;
   --accent-text: #f5b301;
+  --star: #c9d2e8;
   color-scheme: dark;
 }
 
@@ -37,17 +39,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 7rem;
+    overflow-x: clip;
+    scroll-padding-top: 6rem;
     cursor: url('/cursor.cur'), auto;
   }
   body {
     @apply bg-background text-foreground leading-relaxed;
-    /* Céu de pixels ao fundo. */
-    background-image:
-      radial-gradient(var(--edge) 1.5px, transparent 2px),
-      radial-gradient(var(--edge) 1px, transparent 1.5px);
-    background-size: 96px 96px, 56px 56px;
-    background-position: 0 0, 28px 40px;
+    overflow-x: clip;
   }
   a,
   button {
@@ -199,4 +197,226 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .option::before { animation: none !important; }
+}
+
+/* Menu do topo: na abertura só ficam idioma e tema; o resto entra ao rolar. */
+.hud {
+  border-bottom: 2px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.hud-part {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 -1rem;
+  transition: 0.3s;
+}
+[data-scrolled] .hud {
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  border-color: var(--edge);
+  backdrop-filter: blur(6px);
+}
+[data-scrolled] .hud-part,
+.hud-part:focus-within {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+}
+.hud-nav a[data-active] {
+  color: var(--accent-text);
+}
+.hud-nav a[data-active]::before {
+  content: '▶ ';
+}
+.xp {
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--color-gold) 0 10px, transparent 10px 13px);
+  clip-path: inset(0 calc(100% - var(--progress, 0) * 100%) 0 0);
+}
+
+/* Abertura. */
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: 4.5rem 1.5rem;
+  text-align: center;
+}
+.floor {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: -1;
+  width: 100vw;
+  height: 38%;
+  translate: -50% 0;
+  overflow: hidden;
+  perspective: 260px;
+  mask-image: linear-gradient(transparent, #000 90%);
+}
+.floor::before {
+  content: '';
+  position: absolute;
+  inset: -100% -50% 0;
+  background:
+    linear-gradient(90deg, var(--color-gold) 2px, transparent 2px) 0 0 / 64px 64px,
+    linear-gradient(var(--color-gold) 2px, transparent 2px) 0 0 / 64px 64px;
+  opacity: 0.22;
+  transform: rotateX(62deg);
+  transform-origin: bottom;
+  animation: run 2.4s linear infinite;
+}
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-left: 0.15em;
+  vertical-align: -0.1em;
+  background: var(--color-gold);
+  animation: blink 0.9s steps(2, start) infinite;
+}
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+.option {
+  animation: enter 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  transition: scale 0.15s, box-shadow 0.15s;
+}
+.option:hover,
+.option:focus-visible {
+  scale: 1.07;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--color-gold) 45%, transparent);
+}
+.option-projects { animation-delay: 0.15s; }
+.option-experience { animation-delay: 0.3s; }
+.option-skills { animation-delay: 0.45s; }
+.option-contact { animation-delay: 0.6s; }
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  color: var(--soft);
+}
+.scroll-cue span {
+  color: var(--color-gold);
+  animation: hop 1.2s ease-in-out infinite;
+}
+
+/* Cartuchos. */
+.cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: 4px solid var(--edge);
+  background: repeating-conic-gradient(var(--edge) 0 25%, transparent 0 50%) 0 0 / 24px 24px;
+}
+.cover img {
+  transition: scale 0.6s;
+}
+.quest:hover .cover img {
+  scale: 1.06;
+}
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.15s ease-out, box-shadow 0.2s;
+}
+/* Brilho que segue o mouse. */
+.tilt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-gold) 18%, transparent), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.tilt:hover::before {
+  opacity: 1;
+}
+
+/* Mapa de missões. */
+.quest-line {
+  position: relative;
+}
+.quest-line::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: repeating-linear-gradient(var(--color-gold) 0 10px, transparent 10px 16px);
+}
+.node {
+  position: absolute;
+  top: 1.25rem;
+  left: calc(-26px - 0.45rem); /* centro do losango no centro da linha */
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--color-gold);
+  rotate: 45deg;
+}
+@supports (animation-timeline: view()) {
+  .quest-line::before {
+    transform-origin: top;
+    animation: draw linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 55%;
+  }
+}
+
+/* Entrada ao rolar. */
+.reveal [data-reveal] {
+  opacity: 0;
+  translate: 0 2.5rem;
+  transition: opacity 0.6s, translate 0.6s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.reveal [data-reveal][data-shown] {
+  opacity: 1;
+  translate: none;
+}
+[data-shown] .slot {
+  animation: enter 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.slot {
+  transition: translate 0.15s, border-color 0.15s;
+}
+.slot:hover {
+  translate: 0 -3px;
+  border-color: var(--color-gold);
+}
+dialog[open] {
+  animation: enter 0.28s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes enter {
+  from { opacity: 0; scale: 0.8; }
+}
+@keyframes float {
+  50% { translate: 0 -10px; }
+}
+@keyframes hop {
+  50% { translate: 0 6px; }
+}
+@keyframes run {
+  to { background-position: 0 64px, 0 64px; }
+}
+@keyframes draw {
+  from { transform: scaleY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal [data-reveal] { opacity: 1; translate: none; }
+  .tilt { transform: none; }
 }

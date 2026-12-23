@@ -15,6 +15,7 @@
     "contact": "Contato"
   },
   "hero": {
+    "scroll": "Role para explorar",
     "role": "Desenvolvedor Full-Stack",
     "intro": "Construo sistemas web, APIs e automações, com foco em back-end. Estudo Inteligência Artificial no PIT e trabalho na DPL Construções.",
     "goal": "Busco oportunidades para aplicar o que sei em projetos desafiadores e continuar crescendo.",
