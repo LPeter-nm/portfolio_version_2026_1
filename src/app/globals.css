@@ -1,145 +1,202 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-}
-
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --bg: #f7f8fa;
+  --fg: #16181d;
+  --panel: #ffffff;
+  --soft: #555c69;
+  --edge: #d9dde4;
+  --accent-text: #855800;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --bg: #12141a;
+  --fg: #edeef2;
+  --panel: #1a1d25;
+  --soft: #a4aab7;
+  --edge: #2d313c;
+  --accent-text: #f5b301;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-surface: var(--panel);
+  --color-muted: var(--soft);
+  --color-line: var(--edge);
+  --color-accent: var(--accent-text);
+  --color-gold: #f5b301;
+  --color-on-gold: #16181d;
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-pixel: var(--font-press), monospace;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+    cursor: url('/cursor.cur'), auto;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground leading-relaxed;
+    /* Céu de pixels ao fundo. */
+    background-image:
+      radial-gradient(var(--edge) 1.5px, transparent 2px),
+      radial-gradient(var(--edge) 1px, transparent 1.5px);
+    background-size: 96px 96px, 56px 56px;
+    background-position: 0 0, 28px 40px;
+  }
+  a,
+  button {
+    cursor: url('/cursor.cur'), pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-@theme font {
-  --font-custom: 'PressStart2P', sans-serif;
+@layer components {
+  .wrap {
+    @apply mx-auto max-w-5xl px-5;
+  }
+  .section {
+    @apply py-16;
+    background: repeating-linear-gradient(90deg, var(--edge) 0 12px, transparent 12px 20px) top / 100% 4px no-repeat;
+  }
+  .title {
+    @apply font-pixel mb-8 text-lg leading-relaxed;
+  }
+  .title::before {
+    content: '▶ ';
+    color: var(--color-gold);
+  }
+  .title-shadow {
+    text-shadow: 4px 4px 0 var(--color-gold);
+  }
+  /* Moldura com cantos em degrau, como caixa de diálogo de jogo. */
+  .panel {
+    background: var(--panel);
+    margin-inline: 4px;
+    box-shadow:
+      0 -4px 0 var(--edge),
+      0 4px 0 var(--edge),
+      -4px 0 0 var(--edge),
+      4px 0 0 var(--edge);
+  }
+  .quest:hover,
+  .quest:focus-within {
+    box-shadow:
+      0 -4px 0 var(--color-gold),
+      0 4px 0 var(--color-gold),
+      -4px 0 0 var(--color-gold),
+      4px 0 0 var(--color-gold);
+  }
+  .quest:hover .quest-title::before,
+  .quest:focus-within .quest-title::before {
+    content: '▶ ';
+    color: var(--color-gold);
+  }
+  .tag {
+    @apply rounded-sm border-2 border-line bg-surface px-2.5 py-1 text-sm;
+  }
+  .link {
+    @apply text-accent underline underline-offset-4;
+  }
+  .button {
+    @apply inline-flex items-center gap-2 rounded-sm px-5 py-2 font-medium;
+    border: 2px solid var(--fg);
+    box-shadow: 0 4px 0 var(--fg);
+  }
+  .button:active {
+    translate: 0 4px;
+    box-shadow: none;
+  }
+  .icon-button {
+    @apply inline-flex size-9 items-center justify-center rounded-sm border-2 border-line;
+  }
+  /* Cantoneiras douradas em volta da foto. */
+  .corners {
+    --c: var(--color-gold);
+    background:
+      linear-gradient(var(--c) 0 0) top left, linear-gradient(var(--c) 0 0) top left,
+      linear-gradient(var(--c) 0 0) top right, linear-gradient(var(--c) 0 0) top right,
+      linear-gradient(var(--c) 0 0) bottom left, linear-gradient(var(--c) 0 0) bottom left,
+      linear-gradient(var(--c) 0 0) bottom right, linear-gradient(var(--c) 0 0) bottom right;
+    background-repeat: no-repeat;
+    background-size: 3.5rem 4px, 4px 3.5rem;
+  }
 }
 
-@font-face {
-  font-family: 'PressStart2P';
-  src: url('/PressStart2P.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+/* Tela de título: foto no centro, menu dos dois lados. */
+.title-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 2.5rem;
 }
-
-@font-face {
-  font-family: 'PressStart2P';
-  src: url('/PressStart2P.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
+.title-menu .portrait {
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+}
+.option {
+  position: relative;
+  padding: 0.9rem 0.5rem 0.9rem 1.25rem;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  border: 2px solid var(--edge);
+  background: var(--panel);
+}
+.option::before {
+  content: '▶';
+  position: absolute;
+  left: 0.5rem;
+  color: var(--color-gold);
+  opacity: 0;
+}
+.option:hover,
+.option:focus-visible {
+  border-color: var(--color-gold);
+}
+.option:hover::before,
+.option:focus-visible::before {
+  opacity: 1;
+  animation: blink 0.8s steps(2, start) infinite;
+}
+@media (min-width: 768px) {
+  .title-menu {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    column-gap: 3rem;
+    row-gap: 2rem;
+  }
+  .title-menu .portrait {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+  .option {
+    width: 15rem;
+    font-size: 0.8rem;
+  }
+  .option-projects { grid-area: 1 / 1; justify-self: end; }
+  .option-experience { grid-area: 2 / 1; justify-self: end; }
+  .option-skills { grid-area: 1 / 3; justify-self: start; }
+  .option-contact { grid-area: 2 / 3; justify-self: start; }
+}
+@keyframes blink {
+  to { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .option::before { animation: none !important; }
 }

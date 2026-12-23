@@ -1,320 +1,216 @@
-'use client';
+import { FileText, Github, Instagram, Linkedin, Mail, Phone } from 'lucide-react';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import Image from 'next/image';
+import Link from 'next/link';
+import GameMenu from '@/components/game-menu';
+import ProjectList from '@/components/project-list';
+import ThemeToggle from '@/components/theme-toggle';
+import { customSystems, projects, skills } from '@/data/projects';
+import { routing } from '@/i18n/routing';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import Abilities from '@/components/sections/abilities';
-import About from '@/components/sections/about';
-import Contact from '@/components/sections/contact';
-import Experience from '@/components/sections/experience';
-import Projects from '@/components/sections/projects';
-import Academic from '@/components/sections/academic';
-import { ArrowLeft, Github, Linkedin, Moon, Sun, Languages, FileText } from 'lucide-react';
-import { useTheme } from 'next-themes';
-import { useTranslations } from 'next-intl';
-import { useRouter, useParams } from 'next/navigation';
-import { useState, useEffect } from 'react';
+// Refaz a página uma vez por dia para a idade ficar certa.
+export const revalidate = 86400;
 
-export default function Home() {
-  const [activePage, setActivePage] = useState<number | null>(null);
-  const [displayText, setDisplayText] = useState('');
-  const [textIndex, setTextIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const { setTheme } = useTheme();
-  const t = useTranslations('home');
-  const tTheme = useTranslations('theme');
-  const router = useRouter();
-  const params = useParams();
-  const locale = (params?.locale as string) || 'pt';
+const EMAIL = 'p.gabrielnm2502@gmail.com';
 
-  const texts = [t('role'), t('name')];
+const contacts = [
+  { icon: Mail, label: EMAIL, href: `mailto:${EMAIL}` },
+  { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/pedro-gabriel-488a05284/' },
+  { icon: Phone, label: '+55 (86) 98824-2498', href: 'https://wa.me/5586988242498' },
+  { icon: Github, label: 'GitHub: LPeter-nm', href: 'https://github.com/LPeter-nm' },
+  { icon: Github, label: 'GitHub: LPeter-nm2502', href: 'https://github.com/LPeter-nm2502' },
+  { icon: Instagram, label: '@pedin_nm', href: 'https://www.instagram.com/pedin_nm/' },
+];
 
-  useEffect(() => {
-    const savedPageId = sessionStorage.getItem('activePageId');
-    if (savedPageId) {
-      setActivePage(Number(savedPageId));
-      sessionStorage.removeItem('activePageId');
-    }
-  }, []);
+function age() {
+  const today = new Date();
+  const birthdayPassed = today.getMonth() > 1 || (today.getMonth() === 1 && today.getDate() >= 25);
+  return today.getFullYear() - 2005 - (birthdayPassed ? 0 : 1);
+}
 
-  useEffect(() => {
-    if (activePage !== null) {
-      sessionStorage.setItem('currentPageId', String(activePage));
-    } else {
-      sessionStorage.removeItem('currentPageId');
-    }
-  }, [activePage]);
+type Entry = { title: string; place: string; period: string; text: string };
 
-  useEffect(() => {
-    const currentText = texts[textIndex];
-    const typingSpeed = isDeleting ? 50 : 100;
-    const pauseTime = 2000;
+function Timeline({ heading, entries }: { heading: string; entries: Entry[] }) {
+  return (
+    <div>
+      <h3 className="mb-6 text-lg font-semibold">{heading}</h3>
+      <ol className="space-y-8 border-l-2 border-line pl-6">
+        {entries.map((e) => (
+          <li key={e.title + e.period} className="relative">
+            <span aria-hidden className="absolute top-1.5 -left-[31px] size-3 bg-gold" />
+            <p className="text-sm text-muted">{e.period}</p>
+            <h4 className="font-semibold">{e.title}</h4>
+            <p className="text-sm text-muted">{e.place}</p>
+            <p className="mt-2">{e.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
-    const timer = setTimeout(() => {
-      if (!isDeleting && displayText === currentText) {
-        setTimeout(() => setIsDeleting(true), pauseTime);
-      } else if (isDeleting && displayText === '') {
-        setIsDeleting(false);
-        setTextIndex((prev) => (prev + 1) % texts.length);
-      } else if (isDeleting) {
-        setDisplayText(currentText.substring(0, displayText.length - 1));
-      } else {
-        setDisplayText(currentText.substring(0, displayText.length + 1));
-      }
-    }, typingSpeed);
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale });
 
-    return () => clearTimeout(timer);
-  }, [displayText, isDeleting, textIndex, texts]);
+  const items = projects.map((p) => ({
+    ...p,
+    title: t(`projects.items.${p.id}.title`),
+    summary: t(`projects.items.${p.id}.summary`),
+    features: t.raw(`projects.items.${p.id}.features`) as string[],
+  }));
 
-  const changeLocale = (newLocale: string) => {
-    const currentPageId = sessionStorage.getItem('currentPageId');
-    if (currentPageId) {
-      sessionStorage.setItem('activePageId', currentPageId);
-    }
+  const systems = customSystems.map((c) => ({
+    ...c,
+    title: t(`custom.items.${c.id}.title`),
+    summary: t(`custom.items.${c.id}.summary`),
+    features: t.raw(`custom.items.${c.id}.features`) as string[],
+  }));
 
-    router.push(`/${newLocale}`);
-  };
-
-  const menuItems = [
-    { id: 1, label: t('about'), component: About },
-    { id: 2, label: t('experience'), component: Experience },
-    { id: 3, label: t('academic'), component: Academic },
-    { id: 4, label: t('projects'), component: Projects },
-    { id: 5, label: t('abilities'), component: Abilities },
-    { id: 6, label: t('contact'), component: Contact },
-  ];
-
-  const menuItemsRight = menuItems.slice(0, 3);
-  const menuItemsLeft = menuItems.slice(3);
-
-  const handleBack = () => {
-    setActivePage(null);
-  };
+  const nav = ['projects', 'experience', 'skills', 'contact'] as const;
 
   return (
-    <main
-      className="flex min-h-screen items-center justify-center bg-background transition-colors"
-      style={{
-        cursor: `url('/cursor.cur'), auto`,
-      }}>
-      {/* Botões de tema e idioma - responsivos */}
-      <div className="fixed top-4 md:top-14 right-4 md:right-16 z-50">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="outline"
-              size="icon">
-              <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-              <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-              <span className="sr-only">Toggle theme</span>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => setTheme('light')}>{tTheme('light')}</DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setTheme('dark')}>{tTheme('dark')}</DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setTheme('system')}>
-              {tTheme('system')}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
+    <>
+      <a href="#projects" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-20 focus:bg-gold focus:p-2 focus:text-on-gold">
+        {t('common.skip')}
+      </a>
 
-      <div className="fixed top-4 md:top-14 right-16 md:right-32 z-50">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="outline"
-              size="icon">
-              <Languages className="h-[1.2rem] w-[1.2rem]" />
-              <span className="sr-only">Change language</span>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem
-              onClick={() => changeLocale('pt')}
-              disabled={locale === 'pt'}>
-              🇧🇷 Português
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={() => changeLocale('en')}
-              disabled={locale === 'en'}>
-              🇺🇸 English
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={() => changeLocale('es')}
-              disabled={locale === 'es'}>
-              🇪🇸 Español
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-
-      {!activePage && (
-        <>
-          {/* Bordas decorativas - ocultas no mobile */}
-          <div className="hidden md:block fixed top-8 left-8 w-20 h-20 pointer-events-none z-50">
-            <div
-              className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-amber-400 via-yellow-500 to-amber-600"
-              style={{ clipPath: 'polygon(0 0, 100% 0, 95% 100%, 5% 100%)' }}
-            />
-            <div
-              className="absolute top-0 left-0 w-1 h-full bg-linear-to-b from-amber-400 via-yellow-500 to-amber-600"
-              style={{ clipPath: 'polygon(0 0, 100% 5%, 100% 95%, 0 100%)' }}
-            />
-          </div>
-
-          <div className="hidden md:block fixed top-8 right-8 w-20 h-20 pointer-events-none z-50">
-            <div
-              className="absolute top-0 right-0 w-full h-1 bg-linear-to-b from-amber-600 via-yellow-500 to-amber-400"
-              style={{ clipPath: 'polygon(5% 100%, 0 0, 100% 0, 95% 100%)' }}
-            />
-            <div
-              className="absolute top-0 right-0 w-1 h-full bg-linear-to-b from-amber-400 via-yellow-500 to-amber-600"
-              style={{ clipPath: 'polygon(0 5%, 100% 0, 100% 100%, 0 95%)' }}
-            />
-          </div>
-
-          <div className="hidden md:block fixed bottom-8 left-8 w-20 h-20 pointer-events-none z-50">
-            <div
-              className="absolute bottom-0 left-0 w-full h-1 bg-linear-to-r from-amber-400 via-yellow-500 to-amber-600"
-              style={{ clipPath: 'polygon(5% 0, 0 100%, 100% 100%, 95% 0)' }}
-            />
-            <div
-              className="absolute bottom-0 left-0 w-1 h-full bg-linear-to-b from-amber-600 via-yellow-500 to-amber-400"
-              style={{ clipPath: 'polygon(0 0, 100% 5%, 100% 95%, 0 100%)' }}
-            />
-          </div>
-
-          <div className="hidden md:block fixed bottom-8 right-8 w-20 h-20 pointer-events-none z-50">
-            <div
-              className="absolute bottom-0 right-0 w-full h-1 bg-linear-to-r from-amber-600 via-yellow-500 to-amber-400"
-              style={{ clipPath: 'polygon(0 100%, 5% 0, 95% 0, 100% 100%)' }}
-            />
-            <div
-              className="absolute bottom-0 right-0 w-1 h-full bg-linear-to-b from-amber-600 via-yellow-500 to-amber-400"
-              style={{ clipPath: 'polygon(0 5%, 100% 0, 100% 100%, 0 95%)' }}
-            />
-          </div>
-
-          {/* Layout responsivo */}
-          <div className="flex flex-col md:flex-row items-center justify-center md:space-x-12 animate-in fade-in duration-500 px-4 md:px-0">
-            {/* Menu direito - primeiro no mobile, ao lado no desktop */}
-            <div className="flex flex-col items-center space-y-8 p-12">
-              {menuItemsRight.map((item) => (
-                <Button
-                  style={{
-                    cursor: `url('/cursor.cur'), auto`,
-                  }}
-                  key={item.id}
-                  className="bg-white text-black dark:bg-black dark:text-white hover:bg-gray-100 dark:hover:bg-[#1a1a1a] text-2xl font-[--font-custom] hover:scale-105 transition-transform"
-                  onClick={() => setActivePage(item.id)}>
-                  {item.label}
-                </Button>
+      <header className="sticky top-0 z-10 border-b border-line bg-background/95">
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
+          <a href="#top" className="font-pixel text-xs">
+            LPeter
+          </a>
+          <nav className="order-last flex w-full justify-between gap-4 text-sm sm:order-none sm:w-auto sm:justify-start">
+            {nav.map((id) => (
+              <a key={id} href={`#${id}`} className="hover:text-accent">
+                {t(`nav.${id}`)}
+              </a>
+            ))}
+          </nav>
+          <div className="flex items-center gap-1">
+            <nav aria-label={t('common.language')} className="flex text-sm uppercase">
+              {routing.locales.map((l) => (
+                <Link
+                  key={l}
+                  href={`/${l}`}
+                  aria-current={l === locale ? 'page' : undefined}
+                  className="rounded px-2 py-1 text-muted aria-[current=page]:font-semibold aria-[current=page]:text-accent">
+                  {l}
+                </Link>
               ))}
-            </div>
-
-            {/* Seção central - Avatar e texto */}
-            <div className="flex flex-col items-center space-y-6 md:space-y-8">
-              <div className="h-12 flex items-center justify-center w-100">
-                <span className="text-2xl md:text-3xl font-bold text-center">
-                  {displayText}
-                  <span className="animate-pulse">|</span>
-                </span>
-              </div>
-              <Avatar className="h-48 w-48 md:h-72 md:w-72">
-                <AvatarImage src="https://github.com/LPeter-nm.png" />
-              </Avatar>
-              <TooltipProvider>
-                <div className="flex gap-5">
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <button
-                        style={{
-                          cursor: `url('/cursor.cur'), auto`,
-                        }}
-                        className="hover:transform hover:scale-110 transition-transform"
-                        onClick={() => window.open('https://github.com/LPeter-nm', '_blank')}>
-                        <Github className="h-6 w-6 md:h-8 md:w-8" />
-                      </button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p>GitHub</p>
-                    </TooltipContent>
-                  </Tooltip>
-
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <button
-                        style={{
-                          cursor: `url('/cursor.cur')`,
-                        }}
-                        className="hover:transform hover:scale-110 transition-transform"
-                        onClick={() => {
-                          window.open('/curriculoPedroGabriel.pdf', '_blank');
-                        }}>
-                        <FileText className="h-6 w-6 md:h-8 md:w-8" />
-                      </button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p>{t('resume')}</p>
-                    </TooltipContent>
-                  </Tooltip>
-                </div>
-              </TooltipProvider>
-            </div>
-
-            {/* Menu esquerdo - oculto no mobile */}
-            <div className="flex flex-col items-center space-y-8 p-12">
-              {menuItemsLeft.map((item) => (
-                <Button
-                  style={{
-                    cursor: `url('/cursor.cur'), auto`,
-                  }}
-                  key={item.id}
-                  className="bg-white text-black dark:bg-black dark:text-white hover:bg-gray-100 dark:hover:bg-[#1a1a1a] text-2xl font-[--font-custom] hover:scale-105 transition-transform"
-                  onClick={() => setActivePage(item.id)}>
-                  {item.label}
-                </Button>
-              ))}
-            </div>
-          </div>
-        </>
-      )}
-
-      {activePage && (
-        <div className="min-h-screen w-full px-4 md:px-24 py-12 md:py-18 animate-in fade-in duration-500 space-y-6 md:space-y-8">
-          <div className="max-w-7xl mx-auto">
-            <button
-              style={{
-                cursor: `url('/cursor.cur'), auto`,
-              }}
-              onClick={handleBack}>
-              <span className="flex mr-2 gap-3 md:gap-5 items-center">
-                <ArrowLeft className="h-5 w-5 md:h-6 md:w-6" />
-                <h1 className="text-2xl md:text-4xl font-bold">
-                  {menuItems.find((item) => item.id === activePage)?.label}
-                </h1>
-              </span>
-            </button>
-          </div>
-
-          <hr />
-
-          <div className="max-w-7xl mx-auto">
-            {(() => {
-              const item = menuItems.find((item) => item.id === activePage);
-              const ContentComponent = item?.component;
-              return ContentComponent ? <ContentComponent /> : null;
-            })()}
+            </nav>
+            <ThemeToggle label={t('common.theme')} />
           </div>
         </div>
-      )}
-    </main>
+      </header>
+
+      <main id="top" className="wrap">
+        <section className="flex flex-col items-center py-12 text-center md:py-16">
+          <h1 className="font-pixel title-shadow text-2xl leading-relaxed md:text-4xl md:leading-relaxed">Pedro Gabriel</h1>
+          <p className="mt-3 flex flex-wrap items-center justify-center gap-3 text-lg font-medium">
+            <span className="font-pixel rounded-sm bg-gold px-2 py-1 text-[0.65rem] text-on-gold">
+              {t('hero.level', { age: age() })}
+            </span>
+            {t('hero.role')}
+          </p>
+
+          <GameMenu label={t('hero.menu')}>
+            <div className="corners portrait">
+              <Image src="/avatar.jpg" alt={t('hero.photo')} width={288} height={288} priority className="size-52 md:size-64" />
+            </div>
+            {nav.map((id) => (
+              <a key={id} href={`#${id}`} className={`option option-${id}`}>
+                {t(`nav.${id}`)}
+              </a>
+            ))}
+          </GameMenu>
+
+          <div className="panel mt-12 w-full max-w-2xl p-6 text-left">
+            <p className="text-lg">{t('hero.intro')}</p>
+            <p className="mt-3 text-muted">{t('hero.goal')}</p>
+            <div className="mt-6 flex flex-wrap gap-4">
+              <a href="/curriculoPedroGabriel.pdf" target="_blank" className="button bg-gold text-on-gold">
+                <FileText className="size-4" />
+                {t('hero.resume')}
+              </a>
+              <a href="#contact" className="button bg-surface">
+                <Mail className="size-4" />
+                {t('hero.contact')}
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="section">
+          <h2 className="title">{t('projects.title')}</h2>
+          <ProjectList
+            items={items}
+            systems={systems}
+            labels={{
+              filter: t('projects.filter'),
+              all: t('projects.all'),
+              web: t('projects.web'),
+              ai: t('projects.ai'),
+              mobile: t('projects.mobile'),
+              code: t('projects.code'),
+              live: t('projects.live'),
+              private: t('projects.private'),
+              screens: t('projects.screens'),
+              close: t('projects.close'),
+              prev: t('projects.prev'),
+              next: t('projects.next'),
+              details: t('projects.details'),
+              features: t('projects.features'),
+              tech: t('projects.tech'),
+              customTitle: t('custom.title'),
+              customNote: t('custom.note'),
+            }}
+          />
+        </section>
+
+        <section id="experience" className="section">
+          <h2 className="title">{t('experience.title')}</h2>
+          <div className="grid gap-12 md:grid-cols-2">
+            <Timeline heading={t('experience.work')} entries={t.raw('experience.jobs')} />
+            <Timeline heading={t('experience.education')} entries={t.raw('experience.studies')} />
+          </div>
+        </section>
+
+        <section id="skills" className="section">
+          <h2 className="title">{t('skills.title')}</h2>
+          <dl className="space-y-6">
+            {Object.entries(skills).map(([group, list]) => (
+              <div key={group} className="gap-6 md:grid md:grid-cols-[12rem_1fr]">
+                <dt className="mb-2 font-semibold">{t(`skills.${group}`)}</dt>
+                <dd className="flex flex-wrap gap-2">
+                  {list.map((s) => (
+                    <span key={s} className="tag">
+                      {s}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-8 max-w-2xl text-muted">{t('skills.soft')}</p>
+        </section>
+
+        <section id="contact" className="section">
+          <h2 className="title">{t('contact.title')}</h2>
+          <p className="max-w-xl">{t('contact.intro')}</p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {contacts.map(({ icon: Icon, label, href }) => (
+              <li key={href}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 break-all hover:text-accent">
+                  <Icon className="size-5 shrink-0 text-accent" />
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+    </>
   );
 }
